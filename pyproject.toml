@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dpi"
+version = "0.1.0"
+description = "Decentralized Private Internet - A P2P network for anonymous, censorship-resistant communication"
+readme = "Readme.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "DPI Project"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Security :: Cryptography",
+    "Topic :: System :: Networking",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+dpi = "cli.main:app"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | venv
+  | data
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_gitignore = true
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+exclude = ['tests/', 'venv/']
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-v --cov=src --cov-report=term-missing"
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DPI - Decentralized Private Internet Dashboard">
+    <title>DPI Dashboard - Decentralized Private Internet</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🌐</span>
+                    <span class="logo-text">DPI</span>
+                </div>
+                <span class="version">v0.1.0</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="identity">
+                    <span class="nav-icon">🔑</span>
+                    <span class="nav-label">Identity</span>
+                </a>
+                <a href="#" class="nav-item" data-section="content">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-label">Content</span>
+                </a>
+                <a href="#" class="nav-item" data-section="chain">
+                    <span class="nav-icon">⛓️</span>
+                    <span class="nav-label">Blockchain</span>
+                </a>
+                <a href="#" class="nav-item" data-section="network">
+                    <span class="nav-icon">🌐</span>
+                    <span class="nav-label">Network</span>
+                </a>
+                <a href="#" class="nav-item" data-section="messages">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-label">Messages</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator online">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="page-title" id="page-title">Overview</h1>
+                <div class="header-actions">
+                    <button class="btn btn-icon" id="refresh-btn" title="Refresh">
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Overview Section -->
+                <section class="section active" id="section-overview">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🔑</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-identities">0</span>
+                                <span class="stat-label">Identities</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-content">0</span>
+                                <span class="stat-label">Content Items</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⛓️</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-blocks">0</span>
+                                <span class="stat-label">Blocks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌐</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-peers">0</span>
+                                <span class="stat-label">Peers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div class="panel-content">
+                            <div class="action-buttons">
+                                <button class="btn btn-primary"
+                                    onclick="app.showSection('identity'); app.showModal('create-identity')">
+                                    <span>➕</span> New Identity
+                                </button>
+                                <button class="btn btn-secondary"
+                                    onclick="app.showSection('content'); app.showModal('publish-content')">
+                                    <span>📤</span> Publish Content
+                                </button>
+                                <button class="btn btn-secondary" onclick="app.showSection('chain'); app.initChain()">
+                                    <span>⛓️</span> Init Blockchain
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>System Information</h2>
+                        </div>
+                        <div class="panel-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Version</span>
+                                    <span class="info-value" id="info-version">0.1.0</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Chain Status</span>
+                                    <span class="info-value" id="info-chain-status">Not Initialized</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Node Status</span>
+                                    <span class="info-value" id="info-node-status">Stopped</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Identity Section -->
+                <section class="section" id="section-identity">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Identities</h2>
+                            <button class="btn btn-primary btn-sm" onclick="app.showModal('create-identity')">
+                                <span>➕</span> Create
+                            </button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Address</th>
+                                            <th>Public Key</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="identity-table-body">
+                                        <tr class="empty-row">
+                                            <td colspan="4">No identities found. Create one to get started.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Content Section -->
+                <section class="section" id="section-content">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Content Store</h2>
+                            <button class="btn btn-primary btn-sm" onclick="app.showModal('publish-content')">
+                                <span>📤</span> Publish
+                            </button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Hash</th>
+                                            <th>Size</th>
+                                            <th>Owner</th>
+                                            <th>Created</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="content-table-body">
+                                        <tr class="empty-row">
+                                            <td colspan="5">No content stored yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Blockchain Section -->
+                <section class="section" id="section-chain">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="chain-height">0</span>
+                                <span class="stat-label">Chain Height</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="pending-tx">0</span>
+                                <span class="stat-label">Pending Tx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Recent Blocks</h2>
+                            <button class="btn btn-secondary btn-sm" onclick="app.refreshBlocks()">
+                                <span>🔄</span> Refresh
+                            </button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Index</th>
+                                            <th>Hash</th>
+                                            <th>Transactions</th>
+                                            <th>Timestamp</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="blocks-table-body">
+                                        <tr class="empty-row">
+                                            <td colspan="4">Blockchain not initialized.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Network Section -->
+                <section class="section" id="section-network">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>P2P Network Status</h2>
+                        </div>
+                        <div class="panel-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Node Status</span>
+                                    <span class="info-value" id="node-running">Stopped</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Connected Peers</span>
+                                    <span class="info-value" id="connected-peers">0</span>
+                                </div>
+                            </div>
+                            <div class="node-notice">
+                                <p>⚠️ Node control requires CLI. Use:</p>
+                                <code>dpi node start --identity &lt;name&gt; --port 8765</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section class="section" id="section-messages">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Encrypted Messages</h2>
+                            <button class="btn btn-primary btn-sm" onclick="app.showModal('send-message')">
+                                <span>✉️</span> Compose
+                            </button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="message-auth">
+                                <p>Select identity to view messages:</p>
+                                <div class="form-row">
+                                    <select id="msg-identity" class="form-input">
+                                        <option value="">Select identity...</option>
+                                    </select>
+                                    <input type="password" id="msg-password" class="form-input" placeholder="Password">
+                                    <button class="btn btn-primary" onclick="app.loadMessages()">Load</button>
+                                </div>
+                            </div>
+                            <div class="messages-list" id="messages-list">
+                                <div class="empty-state">
+                                    <span>💬</span>
+                                    <p>Select an identity to view messages</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Create Identity Modal -->
+        <div class="modal" id="modal-create-identity">
+            <div class="modal-header">
+                <h3>Create New Identity</h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <form id="form-create-identity" onsubmit="app.createIdentity(event)">
+                    <div class="form-group">
+                        <label>Identity Name</label>
+                        <input type="text" name="name" class="form-input" placeholder="e.g., alice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Publish Content Modal -->
+        <div class="modal" id="modal-publish-content">
+            <div class="modal-header">
+                <h3>Publish Content</h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <form id="form-publish-content" onsubmit="app.publishContent(event)">
+                    <div class="form-group">
+                        <label>Identity</label>
+                        <select name="identity" class="form-input" id="publish-identity" required>
+                            <option value="">Select identity...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Content Type</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="content-type" value="text" checked
+                                    onchange="app.toggleContentType(this)"> Text</label>
+                            <label><input type="radio" name="content-type" value="file"
+                                    onchange="app.toggleContentType(this)"> File</label>
+                        </div>
+                    </div>
+                    <div class="form-group" id="text-content-group">
+                        <label>Text Content</label>
+                        <textarea name="content" class="form-input" rows="4"
+                            placeholder="Enter text content..."></textarea>
+                    </div>
+                    <div class="form-group hidden" id="file-content-group">
+                        <label>File</label>
+                        <input type="file" name="file" class="form-input">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Publish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Send Message Modal -->
+        <div class="modal" id="modal-send-message">
+            <div class="modal-header">
+                <h3>Send Encrypted Message</h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <form id="form-send-message" onsubmit="app.sendMessage(event)">
+                    <div class="form-group">
+                        <label>Your Identity</label>
+                        <select name="identity" class="form-input" id="send-identity" required>
+                            <option value="">Select identity...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Public Key</label>
+                        <input type="text" name="recipient" class="form-input"
+                            placeholder="Enter recipient's public key" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="content" class="form-input" rows="4" placeholder="Enter your message..."
+                            required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Content Modal -->
+        <div class="modal modal-lg" id="modal-view-content">
+            <div class="modal-header">
+                <h3>Content Details</h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <div id="content-details"></div>
+            </div>
+        </div>
+
+        <!-- Init Chain Modal -->
+        <div class="modal" id="modal-init-chain">
+            <div class="modal-header">
+                <h3>Initialize Blockchain</h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <form id="form-init-chain" onsubmit="app.initChainSubmit(event)">
+                    <div class="form-group">
+                        <label>Validator Identity</label>
+                        <select name="identity" class="form-input" id="init-identity" required>
+                            <option value="">Select identity...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Initialize</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Identity Modal -->
+        <div class="modal modal-lg" id="modal-view-identity">
+            <div class="modal-header">
+                <h3>Identity: <span id="view-identity-name"></span></h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <form onsubmit="app.verifyAndShowIdentity(event)">
+                    <div class="form-group">
+                        <label>Enter Password to View Details</label>
+                        <div class="form-row">
+                            <input type="password" id="view-identity-password" class="form-input" placeholder="Password"
+                                required>
+                            <button type="submit" class="btn btn-primary">Verify</button>
+                        </div>
+                    </div>
+                </form>
+                <div id="identity-details-content">
+                    <p class="text-muted">Enter password to view details</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Identity Modal -->
+        <div class="modal" id="modal-delete-identity">
+            <div class="modal-header">
+                <h3>Delete Identity</h3>
+                <button class="btn btn-icon" onclick="app.closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <p style="margin-bottom: 1.5rem;">
+                    Are you sure you want to delete identity "<strong id="delete-identity-name"></strong>"?
+                </p>
+                <p class="text-warning" style="margin-bottom: 1.5rem;">
+                    ⚠️ This action cannot be undone. All associated keys will be permanently lost.
+                </p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
+                    <button type="button" class="btn btn-danger" onclick="app.confirmDeleteIdentity()">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
